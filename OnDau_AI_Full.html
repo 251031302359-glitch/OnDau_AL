@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÔnĐậu AI — Trợ Lý Ôn Thi Thông Minh Cho Sinh Viên Phenikaa Năm 1–2</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #f97316;
+      --accent-soft: #fff7ed;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --bg-page: #f8fafc;
+      --white: #ffffff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: var(--white);
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    /* App Navigation Tabs */
+    .app-tabs {
+      display: flex;
+      background: var(--bg-page);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .tab-btn.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .tab-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-accent:hover {
+      background: #ea580c;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: var(--white);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.85rem;
+    }
+
+    /* View Containers */
+    .view-screen {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= SCREEN 1: LANDING PAGE ================= */
+    .hero {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      padding: 52px 20px 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.3rem;
+      line-height: 1.25;
+      color: var(--primary-dark);
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 1.03rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .hero-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .badge-countdown {
+      background: #fee2e2;
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .progress-bar-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--primary), #38bdf8);
+      height: 100%;
+      width: 68%;
+    }
+
+    .mini-task {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg-page);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .mini-task:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tag-done {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .tag-pending {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    section.landing-sec {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-title h2 {
+      font-size: 1.75rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .feature-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Workflow Steps */
+    .workflow-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .step-box {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .step-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .step-box h4 {
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .step-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .highlight-col {
+      background: #f8fafc;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    /* Pricing Cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .price-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.1);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .price-amount {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 10px 0;
+    }
+
+    .price-amount span {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .price-card ul {
+      list-style: none;
+      margin: 16px 0 22px;
+    }
+
+    .price-card li {
+      padding: 6px 0;
+      font-size: 0.93rem;
+    }
+
+    /* ================= WORKSPACE SHARED STYLES ================= */
+    .workspace-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .workspace-header {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .workspace-header h2 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+    }
+
+    .workspace-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    select, textarea, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.93rem;
+      background: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    select:focus, textarea:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--white);
+    }
+
+    /* ================= SCREEN 2: SUMMARY ================= */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .upload-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      background: var(--bg-page);
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .upload-zone:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .chapter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chap-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chap-pill.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    .summary-block {
+      margin-bottom: 18px;
+    }
+
+    .summary-block h4 {
+      color: var(--primary-dark);
+      font-size: 1rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-list {
+      padding-left: 20px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .summary-list li {
+      margin-bottom: 6px;
+    }
+
+    .formula-box {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin: 10px 0;
+      font-size: 0.93rem;
+    }
+
+    .warn-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: #9a3412;
+      font-size: 0.9rem;
+    }
+
+    /* ================= SCREEN 3: FLASHCARDS ================= */
+    .flashcard-stage {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .fc-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard-container {
+      perspective: 1000px;
+      height: 310px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.55s;
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-container.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      border-color: var(--primary);
+    }
+
+    .fc-side-tag {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      color: var(--text-muted);
+    }
+
+    .flashcard-back .fc-side-tag {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .fc-hint {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .fc-content {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      max-width: 560px;
+    }
+
+    .flashcard-back .fc-content {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    .fc-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= SCREEN 4: QUIZ GENERATOR ================= */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .quiz-q-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-q-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover {
+      background: var(--bg-page);
+      border-color: #94a3b8;
+    }
+
+    .quiz-opt.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .quiz-opt.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .explanation-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: var(--bg-page);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-left: 3px solid var(--primary);
+      display: none;
+    }
+
+    .score-banner {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: var(--white);
+      padding: 20px 24px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary-dark);
+      color: #cbd5e1;
+      padding: 36px 20px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-container, .summary-grid, .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+      .nav-container {
+        flex-wrap: wrap;
+      }
+      .app-tabs {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation Switcher -->
+  <header>
+    <div class="nav-container">
+      <div class="logo" onclick="switchView('home')">
+        <div class="logo-badge">ÔĐ</div>
+        <span>ÔnĐậu AI</span>
+      </div>
+
+      <!-- 4 Màn hình chính của Web App -->
+      <div class="app-tabs">
+        <button class="tab-btn active" id="tab-home" onclick="switchView('home')">🏠 Trang chủ</button>
+        <button class="tab-btn" id="tab-summary" onclick="switchView('summary')">📄 Tóm tắt bài giảng</button>
+        <button class="tab-btn" id="tab-flashcard" onclick="switchView('flashcard')">🗂️ Flashcard <span class="tab-badge">Mới</span></button>
+        <button class="tab-btn" id="tab-quiz" onclick="switchView('quiz')">📝 Tạo đề & Thi thử <span class="tab-badge">AI</span></button>
+      </div>
+
+      <button class="btn btn-primary btn-sm" onclick="switchView('quiz')">Luyện đề ngay</button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MÀN HÌNH 1: TRANG GIỚI THIỆU (LANDING PAGE)
+  ===================================================================== -->
+  <div id="view-home" class="view-screen active">
+    <div class="hero">
+      <div class="hero-container">
+        <div>
+          <span class="pill">Dành riêng cho Sinh viên Phenikaa Năm 1–2</span>
+          <h1>Ôn đúng trọng tâm, <span>bứt tốc mùa thi</span> đại cương & cơ sở ngành</h1>
+          <p>
+            Tải lên slide hoặc PDF bài giảng được phép sử dụng — <strong>ÔnĐậu AI</strong> tự động tóm tắt theo chương, tạo flashcard, sinh đề trắc nghiệm luyện tập và lập lịch ôn theo ngày thi.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-accent" onclick="switchView('summary')">Dùng thử Tóm tắt AI</button>
+            <button class="btn btn-outline" onclick="switchView('quiz')">Làm đề thi thử ngay</button>
+          </div>
+          <div class="hero-meta">
+            <span>✓ Không cần tự viết prompt</span>
+            <span>✓ Bám sát đề cương môn học</span>
+            <span>✓ Theo dõi tiến độ từng ngày</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div>
+              <strong>Học phần: Nguyên lý Kế toán</strong>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">Sinh viên Năm 1 • Khoa Kinh tế</div>
+            </div>
+            <span class="badge-countdown">Còn 6 ngày thi</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:0.86rem;">
+            <span>Tiến độ lộ trình ôn tập (Bấm vào từng mục để mở)</span>
+            <strong>68% hoàn thành</strong>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <div class="mini-task" onclick="switchView('summary')">
+            <span>📄 Chương 1–2: Tóm tắt ý chính & Công thức</span>
+            <span class="tag-done">Mở xem →</span>
+          </div>
+          <div class="mini-task" onclick="switchView('flashcard')">
+            <span>🗂️ Chương 3: Bộ Flashcard Định khoản & TK chữ T</span>
+            <span class="tag-done">Học thẻ →</span>
+          </div>
+          <div class="mini-task" onclick="switchView('quiz')">
+            <span>📝 Đề thi thử tổng hợp trắc nghiệm</span>
+            <span class="tag-pending">Vào thi →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="landing-sec">
+      <div class="section-title">
+        <h2>Trải Nghiệm Trực Tiếp Các Chức Năng Cốt Lõi</h2>
+        <p>Chọn một công cụ bên dưới để chuyển ngay sang không gian làm việc tương tác của ÔnĐậu AI.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div>
+            <div class="feature-num">01</div>
+            <h3>Tóm tắt theo từng chương</h3>
+            <p>Cô đọng slide/PDF bài giảng thành ý chính, công thức trọng tâm và các bẫy dễ nhầm lẫn khi đi thi.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="switchView('summary')">Mở màn hình Tóm tắt →</button>
+        </div>
+
+        <div class="feature-card">
+          <div>
+            <div class="feature-num">02</div>
+            <h3>Flashcard ghi nhớ nhanh</h3>
+            <p>Chuyển hóa định nghĩa, thuật ngữ thành bộ thẻ lật 2 mặt thông minh, đánh dấu thẻ đã thuộc hoặc cần ôn lại.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="switchView('flashcard')">Mở màn hình Flashcard →</button>
+        </div>
+
+        <div class="feature-card">
+          <div>
+            <div class="feature-num">03</div>
+            <h3>Sinh đề trắc nghiệm AI</h3>
+            <p>Tạo đề luyện tập bám sát môn học, chấm điểm tức thì và giải thích chi tiết từng đáp án đúng/sai.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="switchView('quiz')">Mở màn hình Tạo đề →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-sec" style="padding-top: 10px;">
+      <div class="section-title">
+        <h2>Quy Trình 4 Bước Sử Dụng ÔnĐậu AI</h2>
+        <p>Thiết kế sẵn luồng thao tác chuẩn hóa — sinh viên không cần mất thời gian tự viết câu lệnh (prompt) phức tạp.</p>
+      </div>
+
+      <div class="workflow-wrap">
+        <div class="workflow-grid">
+          <div class="step-box">
+            <div class="step-label">Bước 1</div>
+            <h4>Chọn môn & ngày thi</h4>
+            <p>Truy cập Web hoặc Bot Zalo/Telegram, chọn học phần đại cương / cơ sở ngành và nhập ngày thi giữa kỳ hoặc cuối kỳ.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-label">Bước 2</div>
+            <h4>Tải tài liệu hợp lệ</h4>
+            <p>Đưa lên file PDF, slide bài giảng hoặc ghi chú cá nhân thuộc phạm vi được phép sử dụng hợp pháp.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-label">Bước 3</div>
+            <h4>Nhận trọn bộ học liệu</h4>
+            <p>Hệ thống tự động xuất bản tóm tắt từng chương, bộ flashcard ôn nhanh và đề trắc nghiệm thử theo từng phần.</p>
+          </div>
+          <div class="step-box">
+            <div class="step-label">Bước 4</div>
+            <h4>Bám lịch & chốt kiến thức</h4>
+            <p>Hoàn thành từng chặng ôn mỗi ngày theo nhắc nhở của bot, củng cố phần yếu trước khi bước vào phòng thi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-sec">
+      <div class="section-title">
+        <h2>Vì Sao Trả Phí Cho ÔnĐậu AI Khi Đã Có Công Cụ Miễn Phí?</h2>
+        <p>So sánh trải nghiệm thực tế khi sinh viên năm 1–2 ôn thi các học phần đại cương và cơ sở ngành.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí ôn thi</th>
+              <th class="highlight-col">ÔnĐậu AI</th>
+              <th>ChatGPT / Gemini miễn phí</th>
+              <th>NotebookLM / Quizlet / Nhóm tài liệu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Quy trình ôn theo đề cương</strong></td>
+              <td class="highlight-col">Có sẵn luồng: Tóm tắt → Flashcard → Trắc nghiệm → Lịch ôn</td>
+              <td>Phải tự chia nhỏ tài liệu và tự viết câu lệnh (prompt) từng bước</td>
+              <td>Rời rạc: phải dùng nhiều ứng dụng hoặc tự tìm đề trôi nổi trên nhóm Zalo/FB</td>
+            </tr>
+            <tr>
+              <td><strong>Ra đề đúng dạng thi môn học</strong></td>
+              <td class="highlight-col">Bám sát slide/PDF học phần đại cương & cơ sở ngành</td>
+              <td>Dễ hỏi lan man ngoài phạm vi nếu người dùng chưa biết đặt prompt</td>
+              <td>Bộ thẻ trên Quizlet đôi khi cũ hoặc khác chương trình giảng dạy hiện tại</td>
+            </tr>
+            <tr>
+              <td><strong>Lịch ôn & theo dõi tiến độ</strong></td>
+              <td class="highlight-col">Tự chia mốc theo ngày thi giữa kỳ / cuối kỳ, nhắc qua Zalo/Telegram</td>
+              <td>Không có quản lý lịch ôn hay nhắc tiến độ theo từng môn</td>
+              <td>Không tích hợp lập lịch ôn tập tự động theo ngày thi</td>
+            </tr>
+            <tr>
+              <td><strong>Chi phí sinh viên</strong></td>
+              <td class="highlight-col">Miễn phí giới hạn lượt; gói Mùa thi 39k/3 tuần hoặc 79k/kỳ</td>
+              <td>Miễn phí giới hạn tệp tải lên; gói nâng cao tốn kém với sinh viên</td>
+              <td>Chi phí thấp hoặc miễn phí nhưng tốn nhiều thời gian tự tổng hợp</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="landing-sec" style="padding-top: 10px;">
+      <div class="section-title">
+        <h2>Gói Dịch Vụ Phù Hợp Túi Tiền Sinh Viên</h2>
+        <p>Mức giá gọn nhẹ theo mùa thi và học kỳ dành cho sinh viên Đại học Phenikaa.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>Gói Trải Nghiệm</h3>
+            <div class="price-amount">0đ <span>/ miễn phí</span></div>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Dùng thử trước khi quyết định nâng cấp.</p>
+            <ul>
+              <li>✓ Giới hạn lượt tóm tắt & tạo đề mỗi ngày</li>
+              <li>✓ Tạo flashcard cơ bản từ tài liệu hợp lệ</li>
+              <li>✓ Trải nghiệm trên Web hoặc Bot Zalo/Telegram</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="switchView('summary')">Dùng thử miễn phí</button>
+        </div>
+
+        <div class="price-card featured">
+          <span class="popular-tag">Phổ biến mùa thi</span>
+          <div>
+            <h3>Gói Mùa Thi</h3>
+            <div class="price-amount">39.000đ <span>/ 3 tuần</span></div>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Tối ưu cho giai đoạn nước rút giữa kỳ hoặc cuối kỳ.</p>
+            <ul>
+              <li>✓ Tóm tắt theo chương không giới hạn trong 3 tuần</li>
+              <li>✓ Sinh đề trắc nghiệm & flashcard bám sát đề cương</li>
+              <li>✓ Lập lịch ôn tự động & nhắc tiến độ qua Zalo/Telegram</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary" onclick="switchView('quiz')">Trải nghiệm ngay</button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>Gói Học Kỳ</h3>
+            <div class="price-amount">79.000đ <span>/ học kỳ</span></div>
+            <p style="font-size:0.9rem; color:var(--text-muted);">Đồng hành xuyên suốt cả kỳ cho 4–6 môn đại cương & cơ sở ngành.</p>
+            <ul>
+              <li>✓ Toàn bộ quyền lợi gói Mùa thi suốt học kỳ</li>
+              <li>✓ Lưu trữ không gian ôn tập nhiều học phần</li>
+              <li>✓ Ôn tập định kỳ trước cả giữa kỳ và cuối kỳ</li>
+            </ul>
+          </div>
+          <button class="btn btn-outline" onclick="switchView('summary')">Khám phá không gian học</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       MÀN HÌNH 2: TÓM TẮT BÀI GIẢNG THEO CHƯƠNG
+  ===================================================================== -->
+  <div id="view-summary" class="view-screen">
+    <div class="workspace-container">
+      <div class="workspace-header">
+        <div>
+          <h2>📄 Tóm Tắt Bài Giảng & Slide Theo Chương</h2>
+          <p>Chọn học phần mẫu hoặc dán nội dung slide của bạn để AI hệ thống hóa kiến thức trọng tâm.</p>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <button class="btn btn-outline btn-sm" onclick="switchView('flashcard')">Chuyển sang Flashcard →</button>
+          <button class="btn btn-primary btn-sm" onclick="switchView('quiz')">Tạo đề từ bài này →</button>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="card">
+          <div class="form-group">
+            <label>1. Chọn học phần Phenikaa</label>
+            <select id="sum-subject" onchange="renderSummary()">
+              <option value="ketoan">Nguyên lý Kế toán (Cơ sở ngành)</option>
+              <option value="triet">Triết học Mác - Lênin (Đại cương)</option>
+              <option value="vimo">Kinh tế Vi mô (Cơ sở ngành)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>2. Tải tài liệu hợp lệ (PDF / PPTX)</label>
+            <div class="upload-zone" onclick="document.getElementById('file-demo').click()">
+              <div style="font-size:1.5rem; margin-bottom:4px;">📎</div>
+              <div style="font-weight:600; font-size:0.88rem; color:var(--primary);">Bấm để chọn slide bài giảng</div>
+              <div id="file-name-display" style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Đang dùng: Slide_BaiGiang_Chuan.pdf</div>
+              <input type="file" id="file-demo" style="display:none" onchange="handleFileUpload(this)" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>3. Hoặc dán nhanh đoạn văn bản cần tóm tắt</label>
+            <textarea id="custom-text-input" rows="4" placeholder="Dán ghi chú bài giảng tại đây nếu muốn AI tóm tắt nhanh..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" onclick="summarizeCustomText()">✨ Tóm tắt trọng tâm ngay</button>
+        </div>
+
+        <div class="card">
+          <div class="chapter-tabs" id="chapter-tabs"></div>
+          <div id="summary-output"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MÀN HÌNH 3: FLASHCARD GHI NHỚ NHANH
+  ===================================================================== -->
+  <div id="view-flashcard" class="view-screen">
+    <div class="workspace-container">
+      <div class="workspace-header">
+        <div>
+          <h2>🗂️ Flashcard Ghi Nhớ Thuật Ngữ & Công Thức</h2>
+          <p>Bấm vào thẻ (hoặc nhấn phím Space) để lật xem đáp án và giải thích chi tiết.</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <select id="fc-subject" onchange="loadFlashcards()" style="width:auto;">
+            <option value="ketoan">Nguyên lý Kế toán (6 thẻ)</option>
+            <option value="triet">Triết học Mác - Lênin (5 thẻ)</option>
+            <option value="vimo">Kinh tế Vi mô (5 thẻ)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="fc-top-bar">
+          <span id="fc-counter">Thẻ 1 / 6</span>
+          <span>Đã thuộc: <strong id="fc-known-count" style="color:var(--success);">0</strong> thẻ</span>
+        </div>
+
+        <div class="progress-bar-wrap" style="margin-bottom:20px;">
+          <div class="progress-bar-fill" id="fc-progress" style="width: 16%;"></div>
+        </div>
+
+        <div class="flashcard-container" id="flashcard-box" onclick="flipCard()">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <span class="fc-side-tag">Câu hỏi / Khái niệm</span>
+              <div class="fc-content" id="fc-front-text">Đang tải...</div>
+              <span class="fc-hint">👆 Bấm vào thẻ để xem giải thích</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="fc-side-tag">Đáp án chuẩn đề cương</span>
+              <div class="fc-content" id="fc-back-text">Đang tải...</div>
+              <span class="fc-hint">👆 Bấm để quay lại mặt trước</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <button class="btn btn-outline" onclick="prevCard()">← Thẻ trước</button>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline" style="border-color:var(--accent); color:var(--accent);" onclick="markCard(false)">🔄 Cần ôn lại</button>
+            <button class="btn btn-success" onclick="markCard(true)">✓ Đã nhớ thẻ này</button>
+          </div>
+          <button class="btn btn-primary" onclick="nextCard()">Thẻ tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MÀN HÌNH 4: TẠO ĐỀ TRẮC NGHIỆM & THI THỬ AI
+  ===================================================================== -->
+  <div id="view-quiz" class="view-screen">
+    <div class="workspace-container">
+      <div class="workspace-header">
+        <div>
+          <h2>📝 Tạo Đề Trắc Nghiệm & Luyện Thi Thử</h2>
+          <p>Đề thi bám sát cấu trúc kiểm tra giữa kỳ / cuối kỳ, chấm điểm và giải thích ngay sau khi nộp.</p>
+        </div>
+        <div style="background:var(--accent-soft); color:#c2410c; padding:8px 14px; border-radius:10px; font-weight:700; font-size:0.9rem;">
+          ⏱️ Thời gian làm bài: <span id="quiz-timer">10:00</span>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="card">
+          <h3 style="font-size:1.05rem; color:var(--primary-dark); margin-bottom:14px;">Cấu hình đề luyện tập</h3>
+          <div class="form-group">
+            <label>Môn học</label>
+            <select id="quiz-subject">
+              <option value="ketoan">Nguyên lý Kế toán</option>
+              <option value="triet">Triết học Mác - Lênin</option>
+              <option value="vimo">Kinh tế Vi mô</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mức độ câu hỏi</label>
+            <select id="quiz-level">
+              <option value="all">Tổng hợp (Nhận biết + Vận dụng)</option>
+              <option value="easy">Cơ bản (Bám sát slide)</option>
+              <option value="hard">Nâng cao (Dễ bẫy thi cuối kỳ)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="generateQuiz()">⚡ Sinh bộ đề mới</button>
+        </div>
+
+        <div>
+          <div class="score-banner" id="score-banner">
+            <div>
+              <div style="font-size:0.85rem; opacity:0.9;">KẾT QUẢ BÀI THI THỬ</div>
+              <div style="font-size:1.5rem; font-weight:800;" id="score-text">Điểm của bạn: 8.0 / 10</div>
+            </div>
+            <button class="btn btn-accent btn-sm" onclick="generateQuiz()">Làm lại đề khác</button>
+          </div>
+
+          <div id="quiz-questions-container"></div>
+
+          <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+            <button class="btn btn-success" id="submit-quiz-btn" onclick="submitQuiz()">✅ Nộp bài & Xem giải thích</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#ffffff; font-size:1.1rem;">ÔnĐậu AI</strong>
+        <p style="margin-top:6px; max-width:520px;">
+          Dự án khởi nghiệp trợ lý ôn thi thông minh cho sinh viên năm 1–2 Đại học Phenikaa. Vận hành tinh gọn theo mô hình One-Person Company (OPC).
+        </p>
+      </div>
+      <div style="max-width:460px;">
+        <strong style="color:#ffffff;">Cam kết bản quyền & học thuật</strong>
+        <p style="margin-top:6px;">
+          Hệ thống chỉ xử lý các tài liệu người dùng được phép sử dụng hợp pháp. Nội dung AI tạo ra nhằm hỗ trợ hệ thống hóa và tự kiểm tra kiến thức.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: DỮ LIỆU MẪU & LOGIC TƯƠNG TÁC
+  ===================================================================== -->
+  <script>
+    // 1. ĐIỀU HƯỚNG GIỮA CÁC MÀN HÌNH
+    function switchView(viewName) {
+      document.querySelectorAll('.view-screen').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+      document.getElementById('view-' + viewName).classList.add('active');
+      const activeTab = document.getElementById('tab-' + viewName);
+      if (activeTab) activeTab.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 2. DỮ LIỆU MÀN HÌNH TÓM TẮT
+    const summaryData = {
+      ketoan: [
+        {
+          title: "Chương 1: Bản chất & Đối tượng Kế toán",
+          points: [
+            "Kế toán là quá trình thu thập, xử lý, kiểm tra, phân tích và cung cấp thông tin kinh tế tài chính dưới hình thức giá trị.",
+            "Tài sản (TS) được phân loại theo tính thanh khoản giảm dần: Tài sản ngắn hạn và Tài sản dài hạn.",
+            "Nguồn vốn (NV) phản ánh nguồn hình thành tài sản, gồm: Nợ phải trả và Vốn chủ sở hữu."
+          ],
+          formula: "Phương trình kế toán cơ bản: Tổng Tài Sản = Nợ Phải Trả + Vốn Chủ Sở Hữu",
+          warning: "Hay nhầm lẫn: 'Người mua trả tiền trước' là Nợ phải trả (không phải Tài sản); 'Trả trước cho người bán' mới là Tài sản."
+        },
+        {
+          title: "Chương 2: Chứng từ & Tài khoản chữ T",
+          points: [
+            "Tài khoản loại 1, 2 (Tài sản): Ghi tăng bên Nợ, ghi giảm bên Có, số dư cuối kỳ bên Nợ.",
+            "Tài khoản loại 3, 4 (Nguồn vốn): Ghi tăng bên Có, ghi giảm bên Nợ, số dư cuối kỳ bên Có.",
+            "Tài khoản loại 5, 7 (Doanh thu/Thu nhập) và loại 6, 8 (Chi phí) không có số dư cuối kỳ."
+          ],
+          formula: "Nguyên tắc ghi sổ kép: Tổng phát sinh Nợ = Tổng phát sinh Có trong mọi định khoản.",
+          warning: "Lưu ý các tài khoản điều chỉnh giảm như 214 (Hao mòn TSCĐ) có kết cấu ngược lại với tài khoản Tài sản thông thường."
+        }
+      ],
+      triet: [
+        {
+          title: "Chương 1: Vấn đề cơ bản của Triết học",
+          points: [
+            "Vấn đề cơ bản của triết học là mối quan hệ giữa Tư duy và Tồn tại (giữa Ý thức và Vật chất).",
+            "Gồm 2 mặt: Mặt thứ nhất (Bản thể luận: cái nào có trước?) và Mặt thứ hai (Nhận thức luận: con người có nhận thức được thế giới không?).",
+            "Chủ nghĩa duy vật biện chứng do C.Mác và Ph.Ăngghen sáng lập, V.I.Lênin phát triển."
+          ],
+          formula: "Vật chất quyết định ý thức; Ý thức có tính độc lập tương đối và tác động trở lại vật chất.",
+          warning: "Tránh nhầm lẫn giữa Chủ nghĩa duy vật siêu hình (nhìn sự vật cô lập, tĩnh tại) với Chủ nghĩa duy vật biện chứng."
+        },
+        {
+          title: "Chương 2: Hai nguyên lý & Ba quy luật cơ bản",
+          points: [
+            "Hai nguyên lý: Nguyên lý về mối liên hệ phổ biến và Nguyên lý về sự phát triển.",
+            "Quy luật Lượng - Chất: Chỉ ra cách thức của sự vận động, phát triển.",
+            "Quy luật Mâu thuẫn: Chỉ ra nguồn gốc, động lực bên trong của sự phát triển.",
+            "Quy luật Phủ định của phủ định: Chỉ ra khuynh hướng phát triển theo đường xoáy ốc."
+          ],
+          formula: "Tích lũy đủ về Lượng tại Điểm nút → Thực hiện Bước nhảy → Tạo ra Chất mới.",
+          warning: "Trong đề trắc nghiệm rất hay hỏi vị trí/vai trò của từng quy luật (Cách thức vs Nguồn gốc vs Khuynh hướng)."
+        }
+      ],
+      vimo: [
+        {
+          title: "Chương 1–2: Cung, Cầu & Giá cân bằng",
+          points: [
+            "Luật Cầu: Khi giá tăng, lượng cầu giảm (trong điều kiện các yếu tố khác không đổi - Ceteris Paribus).",
+            "Giá thay đổi chỉ gây ra sự trượt dọc trên đường cung/cầu; các yếu tố ngoài giá làm dịch chuyển cả đường.",
+            "Giá trần (Pmax) đặt dưới giá cân bằng gây ra tình trạng thiếu hụt hàng hóa."
+          ],
+          formula: "Hệ số co giãn của cầu theo giá: Ed = (%ΔQd) / (%ΔP)",
+          warning: "Phân biệt rõ 'Cầu' (cả đường cầu) và 'Lượng cầu' (một điểm cụ thể ứng với một mức giá)."
+        }
+      ]
+    };
+
+    let currentChapIdx = 0;
+
+    function renderSummary(chapIdx = 0) {
+      currentChapIdx = chapIdx;
+      const subj = document.getElementById('sum-subject').value;
+      const chapters = summaryData[subj];
+
+      const tabsEl = document.getElementById('chapter-tabs');
+      tabsEl.innerHTML = chapters.map((ch, idx) =>
+        `<button class="chap-pill ${idx === chapIdx ? 'active' : ''}" onclick="renderSummary(${idx})">${ch.title.split(':')[0]}</button>`
+      ).join('');
+
+      const activeCh = chapters[chapIdx];
+      document.getElementById('summary-output').innerHTML = `
+        <h3 style="color:var(--primary-dark); margin-bottom:14px;">${activeCh.title}</h3>
+        <div class="summary-block">
+          <h4>📌 Ý chính cần nhớ</h4>
+          <ul class="summary-list">
+            ${activeCh.points.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="summary-block">
+          <h4>📐 Công thức / Nguyên tắc cốt lõi</h4>
+          <div class="formula-box">${activeCh.formula}</div>
+        </div>
+        <div class="summary-block" style="margin-bottom:0;">
+          <h4>⚠️ Lưu ý bẫy đề thi</h4>
+          <div class="warn-box">${activeCh.warning}</div>
+        </div>
+      `;
+    }
+
+    function handleFileUpload(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('file-name-display').innerText = "Đã tải lên: " + input.files[0].name;
+      }
+    }
+
+    function summarizeCustomText() {
+      const txt = document.getElementById('custom-text-input').value.trim();
+      if (!txt) {
+        alert("Bạn hãy nhập hoặc dán một đoạn nội dung bài giảng trước khi bấm tóm tắt nhé!");
+        return;
+      }
+      const sentences = txt.split(/[.!?]/).filter(s => s.trim().length > 10).slice(0, 3);
+      document.getElementById('summary-output').innerHTML = `
+        <h3 style="color:var(--primary-dark); margin-bottom:12px;">✨ Bản Tóm Tắt Nhanh Từ Nội Dung Bạn Nhập</h3>
+        <div class="summary-block">
+          <h4>📌 Các luận điểm rút gọn</h4>
+          <ul class="summary-list">
+            ${sentences.length ? sentences.map(s => `<li>${s.trim()}.</li>`).join('') : `<li>${txt}</li>`}
+          </ul>
+        </div>
+        <div class="warn-box">Gợi ý: Bạn có thể chuyển sang tab <strong>Tạo đề & Thi thử</strong> để kiểm tra lại phần kiến thức này.</div>
+      `;
+    }
+
+    // 3. DỮ LIỆU & LOGIC FLASHCARD
+    const flashcardsData = {
+      ketoan: [
+        { q: "Phương trình kế toán cơ bản là gì?", a: "Tổng Tài Sản = Nợ Phải Trả + Vốn Chủ Sở Hữu." },
+        { q: "Tài khoản loại 1 và loại 2 có kết cấu ghi chép như thế nào?", a: "Ghi tăng bên NỢ, ghi giảm bên CÓ, số dư cuối kỳ nằm bên NỢ (trừ tài khoản điều chỉnh giảm như 214)." },
+        { q: "Khoản mục 'Người mua trả tiền trước' thuộc Tài sản hay Nguồn vốn?", a: "Thuộc NGUỒN VỐN (Cụ thể là Nợ phải trả), vì doanh nghiệp đang nợ hàng hóa/dịch vụ của khách hàng." },
+        { q: "Nguyên tắc Cơ sở dồn tích yêu cầu điều gì?", a: "Mọi nghiệp vụ kinh tế tài chính phải được ghi sổ vào thời điểm phát sinh, không căn cứ vào thời điểm thực tế thu hoặc chi tiền." },
+        { q: "Các tài khoản doanh thu (loại 5, 7) và chi phí (loại 6, 8) có số dư cuối kỳ không?", a: "KHÔNG có số dư cuối kỳ. Cuối kỳ toàn bộ được kết chuyển sang TK 911 để xác định kết quả kinh doanh." },
+        { q: "Hao mòn tài sản cố định (TK 214) có số dư cuối kỳ nằm bên nào?", a: "Nằm bên CÓ (vì đây là tài khoản điều chỉnh giảm tài sản, có kết cấu ngược với TK tài sản thông thường)." }
+      ],
+      triet: [
+        { q: "Vấn đề cơ bản của triết học là gì?", a: "Là mối quan hệ giữa Tư duy và Tồn tại (hay giữa Ý thức và Vật chất)." },
+        { q: "Quy luật nào chỉ ra NGUỒN GỐC, ĐỘNG LỰC của sự phát triển?", a: "Quy luật thống nhất và đấu tranh của các mặt đối lập (Quy luật Mâu thuẫn)." },
+        { q: "Quy luật nào chỉ ra CÁCH THỨC của sự vận động, phát triển?", a: "Quy luật chuyển hóa từ những sự thay đổi về lượng thành những sự thay đổi về chất và ngược lại (Quy luật Lượng - Chất)." },
+        { q: "Định nghĩa Vật chất của V.I.Lênin khẳng định thuộc tính chung nhất của vật chất là gì?", a: "Là 'Thực tại khách quan' — tồn tại bên ngoài và không lệ thuộc vào cảm giác/ý thức của con người." },
+        { q: "Hình thức vận động cao nhất và phức tạp nhất của vật chất là gì?", a: "Vận động xã hội (bao gồm 5 hình thức từ thấp đến cao: Cơ học → Vật lý → Hóa học → Sinh học → Xã hội)." }
+      ],
+      vimo: [
+        { q: "Khi giá hàng hóa X tăng lên, đường cầu về hàng hóa X sẽ dịch chuyển thế nào?", a: "Đường cầu KHÔNG dịch chuyển! Chỉ có sự trượt dọc trên đường cầu (lượng cầu giảm)." },
+        { q: "Nếu giá xăng tăng mạnh, đường cầu về xe máy chạy xăng sẽ dịch chuyển sang hướng nào?", a: "Dịch chuyển sang TRÁI (giảm cầu), vì xăng và xe máy chạy xăng là hai hàng hóa bổ sung." },
+        { q: "Khi cầu co giãn nhiều (|Ed| > 1), doanh nghiệp muốn tăng tổng doanh thu nên tăng hay giảm giá?", a: "Nên GIẢM GIÁ, vì phần trăm lượng cầu tăng thêm lớn hơn phần trăm giá giảm xuống." },
+        { q: "Giá sàn (Pmin) có hiệu lực khi được đặt cao hơn hay thấp hơn giá cân bằng?", a: "Đặt CAO HƠN giá cân bằng thị trường, dẫn đến hiện tượng dư thừa hàng hóa." },
+        { q: "Chi phí cơ hội là gì?", a: "Là giá trị của phương án tốt nhất bị bỏ qua khi đưa ra một sự lựa chọn kinh tế." }
+      ]
+    };
+
+    let currentFcList = [];
+    let currentFcIndex = 0;
+    let knownSet = new Set();
+
+    function loadFlashcards() {
+      const subj = document.getElementById('fc-subject').value;
+      currentFcList = flashcardsData[subj];
+      currentFcIndex = 0;
+      knownSet.clear();
+      updateFlashcardUI();
+    }
+
+    function updateFlashcardUI() {
+      const box = document.getElementById('flashcard-box');
+      box.classList.remove('flipped');
+
+      const card = currentFcList[currentFcIndex];
+      document.getElementById('fc-front-text').innerText = card.q;
+      document.getElementById('fc-back-text').innerText = card.a;
+      document.getElementById('fc-counter').innerText = `Thẻ ${currentFcIndex + 1} / ${currentFcList.length}`;
+      document.getElementById('fc-known-count').innerText = knownSet.size;
+
+      const pct = Math.round(((currentFcIndex + 1) / currentFcList.length) * 100);
+      document.getElementById('fc-progress').style.width = pct + '%';
+    }
+
+    function flipCard() {
+      document.getElementById('flashcard-box').classList.toggle('flipped');
+    }
+
+    function nextCard() {
+      currentFcIndex = (currentFcIndex + 1) % currentFcList.length;
+      updateFlashcardUI();
+    }
+
+    function prevCard() {
+      currentFcIndex = (currentFcIndex - 1 + currentFcList.length) % currentFcList.length;
+      updateFlashcardUI();
+    }
+
+    function markCard(isKnown) {
+      if (isKnown) knownSet.add(currentFcIndex);
+      else knownSet.delete(currentFcIndex);
+      nextCard();
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.code === 'Space' && document.getElementById('view-flashcard').classList.contains('active')) {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    // 4. DỮ LIỆU & LOGIC TẠO ĐỀ TRẮC NGHIỆM
+    const quizDatabase = {
+      ketoan: [
+        {
+          q: "Câu 1: Nghiệp vụ 'Rút tiền gửi ngân hàng về nhập quỹ tiền mặt 50 triệu đồng' làm thay đổi Bảng cân đối kế toán như thế nào?",
+          options: [
+            "Tổng Tài sản tăng 50 triệu, Tổng Nguồn vốn tăng 50 triệu",
+            "Tổng Tài sản không đổi (một tài sản tăng, một tài sản giảm)",
+            "Tổng Tài sản giảm 50 triệu, Tổng Nguồn vốn giảm 50 triệu",
+            "Tài sản tăng 50 triệu, Vốn chủ sở hữu tăng 50 triệu"
+          ],
+          ans: 1,
+          exp: "Tiền mặt (Tài sản) tăng 50 triệu đồng và Tiền gửi ngân hàng (Tài sản) giảm 50 triệu đồng nên Tổng Tài sản không thay đổi."
+        },
+        {
+          q: "Câu 2: Khoản mục nào sau đây thuộc phần NGUỒN VỐN trên Bảng cân đối kế toán?",
+          options: [
+            "Phải thu của khách hàng",
+            "Tạm ứng cho nhân viên",
+            "Người mua trả tiền trước",
+            "Chi phí trả trước"
+          ],
+          ans: 2,
+          exp: "'Người mua trả tiền trước' là khoản doanh nghiệp nhận tiền trước nhưng chưa giao hàng, nên đây là một khoản Nợ phải trả (thuộc Nguồn vốn)."
+        },
+        {
+          q: "Câu 3: Đầu kỳ tài sản của doanh nghiệp là 800 triệu, trong đó nợ phải trả là 300 triệu. Trong kỳ doanh nghiệp phát sinh lãi 100 triệu (không có biến động vốn góp). Vốn chủ sở hữu cuối kỳ là:",
+          options: [
+            "500 triệu đồng",
+            "600 triệu đồng",
+            "900 triệu đồng",
+            "400 triệu đồng"
+          ],
+          ans: 1,
+          exp: "VCSH đầu kỳ = 800 - 300 = 500 triệu. Lãi trong kỳ làm tăng VCSH thêm 100 triệu => VCSH cuối kỳ = 600 triệu đồng."
+        },
+        {
+          q: "Câu 4: Tài khoản nào sau đây có số dư cuối kỳ nằm ở bên CÓ?",
+          options: [
+            "TK 112 - Tiền gửi ngân hàng",
+            "TK 131 - Phải thu khách hàng (trường hợp thông thường)",
+            "TK 214 - Hao mòn tài sản cố định",
+            "TK 156 - Hàng hóa"
+          ],
+          ans: 2,
+          exp: "TK 214 là tài khoản điều chỉnh giảm tài sản nên có kết cấu ngược lại với tài khoản tài sản thông thường, số dư cuối kỳ nằm bên Có."
+        }
+      ],
+      triet: [
+        {
+          q: "Câu 1: Mặt thứ hai của vấn đề cơ bản trong triết học giải quyết câu hỏi nào?",
+          options: [
+            "Vật chất có trước hay ý thức có trước?",
+            "Con người có khả năng nhận thức được thế giới hay không?",
+            "Thế giới vận động theo quy luật nào?",
+            "Nguồn gốc của sự phát triển là từ đâu?"
+          ],
+          ans: 1,
+          exp: "Mặt thứ nhất giải quyết vấn đề bản thể luận (cái nào có trước), mặt thứ hai giải quyết vấn đề nhận thức luận (khả năng nhận thức thế giới của con người)."
+        },
+        {
+          q: "Câu 2: Theo quan điểm của chủ nghĩa duy vật biện chứng, nguồn gốc trực tiếp quyết định sự ra đời của ý thức là:",
+          options: [
+            "Bộ óc người và thế giới khách quan",
+            "Lao động và ngôn ngữ",
+            "Sự phát triển của giới tự nhiên",
+            "Các giác quan của con người"
+          ],
+          ans: 1,
+          exp: "Nguồn gốc tự nhiên là bộ óc người và thế giới khách quan; còn nguồn gốc xã hội (nguồn gốc trực tiếp quyết định) là lao động và ngôn ngữ."
+        },
+        {
+          q: "Câu 3: Trong quy luật Lượng - Chất, giới hạn mà trong đó sự thay đổi về lượng chưa làm thay đổi căn bản về chất của sự vật được gọi là:",
+          options: [
+            "Điểm nút",
+            "Bước nhảy",
+            "Độ",
+            "Chất mới"
+          ],
+          ans: 2,
+          exp: "'Độ' là khoảng giới hạn mà ở đó sự thay đổi về lượng chưa dẫn đến sự thay đổi căn bản về chất; sự vật vẫn là nó."
+        }
+      ],
+      vimo: [
+        {
+          q: "Câu 1: Yếu tố nào sau đây KHÔNG làm dịch chuyển đường cầu đối với điện thoại thông minh?",
+          options: [
+            "Thu nhập của người tiêu dùng tăng lên",
+            "Giá của chính điện thoại thông minh đó giảm xuống",
+            "Giá cước dữ liệu di động 5G giảm mạnh",
+            "Thị hiếu người tiêu dùng ưa chuộng công nghệ mới"
+          ],
+          ans: 1,
+          exp: "Giá của chính hàng hóa đó thay đổi chỉ gây ra sự di chuyển (trượt dọc) trên đường cầu hiện tại, không làm dịch chuyển cả đường cầu."
+        },
+        {
+          q: "Câu 2: Nếu hệ số co giãn của cầu theo giá |Ed| = 0,4 thì cầu về hàng hóa này là:",
+          options: [
+            "Co giãn nhiều",
+            "Co giãn ít (ít co giãn)",
+            "Co giãn đơn vị",
+            "Hoàn toàn không co giãn"
+          ],
+          ans: 1,
+          exp: "Khi 0 < |Ed| < 1, cầu được gọi là ít co giãn (phần trăm thay đổi lượng cầu nhỏ hơn phần trăm thay đổi của giá)."
+        },
+        {
+          q: "Câu 3: Khi Chính phủ quy định mức giá trần thấp hơn mức giá cân bằng trên thị trường sẽ dẫn đến:",
+          options: [
+            "Dư thừa hàng hóa trên thị trường",
+            "Thiếu hụt hàng hóa trên thị trường",
+            "Thị trường tự động đạt cân bằng mới",
+            "Tổng thặng dư xã hội tăng lên"
+          ],
+          ans: 1,
+          exp: "Giá trần thấp hơn giá cân bằng khiến lượng cầu vượt quá lượng cung (Qd > Qs), gây ra tình trạng thiếu hụt hàng hóa."
+        }
+      ]
+    };
+
+    let currentQuestions = [];
+    let userAnswers = {};
+
+    function generateQuiz() {
+      const subj = document.getElementById('quiz-subject').value;
+      currentQuestions = quizDatabase[subj];
+      userAnswers = {};
+
+      document.getElementById('score-banner').style.display = 'none';
+      document.getElementById('submit-quiz-btn').style.display = 'inline-flex';
+
+      const container = document.getElementById('quiz-questions-container');
+      container.innerHTML = currentQuestions.map((item, qIdx) => `
+        <div class="quiz-q-card" id="q-card-${qIdx}">
+          <div class="quiz-q-title">${item.q}</div>
+          <div class="quiz-options">
+            ${item.options.map((opt, oIdx) => `
+              <div class="quiz-opt" id="opt-${qIdx}-${oIdx}" onclick="selectOption(${qIdx}, ${oIdx})">
+                <input type="radio" name="q${qIdx}" id="radio-${qIdx}-${oIdx}" />
+                <span>${String.fromCharCode(65 + oIdx)}. ${opt}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="explanation-box" id="exp-${qIdx}">
+            <strong>💡 Giải thích:</strong> ${item.exp}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectOption(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      const totalOpts = currentQuestions[qIdx].options.length;
+      for (let i = 0; i < totalOpts; i++) {
+        const optEl = document.getElementById(`opt-${qIdx}-${i}`);
+        const radioEl = document.getElementById(`radio-${qIdx}-${i}`);
+        if (i === oIdx) {
+          optEl.classList.add('selected');
+          radioEl.checked = true;
+        } else {
+          optEl.classList.remove('selected');
+          radioEl.checked = false;
+        }
+      }
+    }
+
+    function submitQuiz() {
+      let correctCount = 0;
+      currentQuestions.forEach((item, qIdx) => {
+        const chosen = userAnswers[qIdx];
+        const correct = item.ans;
+
+        if (chosen === correct) correctCount++;
+
+        item.options.forEach((_, oIdx) => {
+          const optEl = document.getElementById(`opt-${qIdx}-${oIdx}`);
+          optEl.onclick = null;
+          if (oIdx === correct) {
+            optEl.classList.add('correct');
+          } else if (oIdx === chosen && chosen !== correct) {
+            optEl.classList.add('wrong');
+          }
+        });
+
+        document.getElementById(`exp-${qIdx}`).style.display = 'block';
+      });
+
+      const score = ((correctCount / currentQuestions.length) * 10).toFixed(1);
+      document.getElementById('score-text').innerText = `Điểm của bạn: ${score} / 10 (Đúng ${correctCount}/${currentQuestions.length} câu)`;
+      document.getElementById('score-banner').style.display = 'flex';
+      document.getElementById('submit-quiz-btn').style.display = 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Khởi tạo dữ liệu mặc định
+    renderSummary(0);
+    loadFlashcards();
+    generateQuiz();
+  </script>
+</body>
+</html>
